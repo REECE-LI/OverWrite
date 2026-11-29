@@ -78,6 +78,7 @@ dns:
 
 proxy-groups:
   - {name: 🐙 GitHub, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
+  - {name: 🛠️ Fusion 360, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
   - {name: 🤖 AI, type: select, proxies: [🇸🇬 新加坡自动, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
   - {name: 🎓 学术网站, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
   - {name: 🏠 国内, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
@@ -98,6 +99,10 @@ rules:
   - DOMAIN-SUFFIX,sustech.edu.cn,DIRECT
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
+  - DOMAIN-SUFFIX,autodesk.com,🛠️ Fusion 360
+  - DOMAIN-SUFFIX,autodesk360.com,🛠️ Fusion 360
+  - PROCESS-NAME,Autodesk Fusion,🛠️ Fusion 360
+  - PROCESS-NAME,Fusion360.exe,🛠️ Fusion 360
   - RULE-SET,github_domain,🐙 GitHub
   - DOMAIN,gh-proxy.com,🐙 GitHub
   - RULE-SET,google_domain,🤖 AI
