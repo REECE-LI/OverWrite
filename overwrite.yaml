@@ -77,6 +77,7 @@ dns:
     - "https://8.8.8.8/dns-query#🇸🇬 新加坡自动"
 
 proxy-groups:
+  - {name: 🐙 GitHub, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
   - {name: 🤖 AI, type: select, proxies: [🇸🇬 新加坡自动, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
   - {name: 🎓 学术网站, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
   - {name: 🏠 国内, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
@@ -92,10 +93,13 @@ proxy-groups:
   - {name: ⛔ 拒绝, type: select, proxies: [REJECT]}
 
 rules:
+  - DOMAIN-KEYWORD,ikuuu,DIRECT
   # 南科大校园认证及校内跳转
   - DOMAIN-SUFFIX,sustech.edu.cn,DIRECT
   - RULE-SET,private_ip,DIRECT,no-resolve
   - RULE-SET,private_domain,DIRECT
+  - RULE-SET,github_domain,🐙 GitHub
+  - DOMAIN,gh-proxy.com,🐙 GitHub
   - RULE-SET,google_domain,🤖 AI
   - RULE-SET,youtube_domain,🤖 AI
   - RULE-SET,ads_domain,🛡️ 广告
@@ -116,6 +120,7 @@ rule-anchor:
   domain: &domain {type: http, interval: 86400, behavior: domain, format: mrs}
 
 rule-providers:
+  github_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/github.mrs"}
   scholar_domain: {<<: *domain, url: "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/category-scholar-!cn.mrs"}
   private_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/private.mrs"}
   ai_domain: {<<: *domain, url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/meta/geo/geosite/category-ai-!cn.mrs"}
