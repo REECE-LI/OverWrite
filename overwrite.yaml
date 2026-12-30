@@ -6,7 +6,7 @@
 mixed-port: 7890
 allow-lan: true
 bind-address: "*"
-ipv6: false
+ipv6: true
 unified-delay: true
 tcp-concurrent: true
 log-level: info
@@ -38,6 +38,8 @@ sniffer:
 
 # 入站
 tun:
+  route-exclude-address:
+    - "240e:3a3:888b:dac0::a50/128"  # fnos.linglun.top
   enable: true
   stack: mixed   ##如果内核版本大于v1.19.31，此处可以改为自研协议栈 mips ，理论上性能更好。
   dns-hijack: ["any:53", "tcp://any:53"]
