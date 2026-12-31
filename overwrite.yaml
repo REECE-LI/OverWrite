@@ -48,7 +48,11 @@ tun:
   auto-detect-interface: true
 
 # DNS模块
+hosts:
+  "sub.yulonglu.cn": 216.167.113.209
+
 dns:
+  use-hosts: true
   enable: true
   cache-algorithm: arc
   ipv6: false
@@ -75,18 +79,22 @@ dns:
       - "udp://172.18.1.93:53#DIRECT"
     "rule-set:cn_domain": *domestic_dns
   nameserver:
-    - "https://1.1.1.1/dns-query#VPS-IPv4-IPv4-node"
-    - "https://8.8.8.8/dns-query#VPS-IPv4-IPv4-node"
+    - "https://1.1.1.1/dns-query#🇺🇸 我的VPS"
+    - "https://8.8.8.8/dns-query#🇺🇸 我的VPS"
 
 proxy-groups:
-  - {name: 🐙 GitHub, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🛠️ Fusion 360, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🤖 AI, type: select, proxies: [🇸🇬 新加坡自动, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🎓 学术网站, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
-  - {name: 🏠 国内, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
-  - {name: 🌐 国外, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🛡️ 广告, type: select, proxies: [⛔ 拒绝, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连]}
-  - {name: 🐟 漏网之鱼, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
+  - {name: 🇺🇸 我的VPS, type: select, proxies: [♻️ 自动故障切换, 🚀 VLESS-Reality, ⚡ Hysteria2]}
+  - {name: ♻️ 自动故障切换, type: fallback, proxies: [VPS-IPv4-IPv4-node, VPS-HY2], url: 'https://www.gstatic.com/generate_204', interval: 30, timeout: 5000, lazy: false, hidden: true}
+  - {name: 🚀 VLESS-Reality, type: select, proxies: [VPS-IPv4-IPv4-node], hidden: true}
+  - {name: ⚡ Hysteria2, type: select, proxies: [VPS-HY2], hidden: true}
+  - {name: 🐙 GitHub, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝, 🇺🇸 我的VPS]}
+  - {name: 🛠️ Fusion 360, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝, 🇺🇸 我的VPS]}
+  - {name: 🤖 AI, type: select, proxies: [🇺🇸 我的VPS, 🇸🇬 新加坡自动, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
+  - {name: 🎓 学术网站, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝, 🇺🇸 我的VPS]}
+  - {name: 🏠 国内, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝, 🇺🇸 我的VPS]}
+  - {name: 🌐 国外, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝, 🇺🇸 我的VPS]}
+  - {name: 🛡️ 广告, type: select, proxies: [⛔ 拒绝, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, 🇺🇸 我的VPS]}
+  - {name: 🐟 漏网之鱼, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝, 🇺🇸 我的VPS]}
   - {name: 🇭🇰 香港自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$"}
   - {name: 🇯🇵 日本自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$"}
   - {name: 🇸🇬 新加坡自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(港|台|韩|日|美)).)*$"}
