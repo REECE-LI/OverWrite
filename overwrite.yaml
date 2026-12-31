@@ -79,19 +79,14 @@ dns:
     - "https://8.8.8.8/dns-query#VPS-IPv4-IPv4-node"
 
 proxy-groups:
-  - {name: 🐙 GitHub, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🛠️ Fusion 360, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🤖 AI, type: select, proxies: [🇸🇬 新加坡自动, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🎓 学术网站, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
-  - {name: 🏠 国内, type: select, proxies: [➡️ 直连, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ⛔ 拒绝]}
-  - {name: 🌐 国外, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🛡️ 广告, type: select, proxies: [⛔ 拒绝, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连]}
-  - {name: 🐟 漏网之鱼, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
-  - {name: 🇭🇰 香港自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?=.*(港|HK|(?i)Hong))^((?!(台|日|韩|新|深|美)).)*$"}
-  - {name: 🇯🇵 日本自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?=.*(日|JP|(?i)Japan))^((?!(港|台|韩|新|美)).)*$"}
-  - {name: 🇸🇬 新加坡自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?=.*(新加坡|坡|狮城|SG|Singapore))^((?!(港|台|韩|日|美)).)*$"}
-  - {name: 🇺🇸 美国自动, type: url-test, include-all: true, tolerance: 20, interval: 300, filter: "(?=.*(美|US|(?i)States|America))^((?!(港|台|日|韩|新)).)*$"}
-  - {name: 🖱️ 手动选择, type: select, include-all: true}
+  - {name: 🐙 GitHub, type: select, proxies: [VPS-IPv4-IPv4-node]}
+  - {name: 🛠️ Fusion 360, type: select, proxies: [VPS-IPv4-IPv4-node]}
+  - {name: 🤖 AI, type: select, proxies: [VPS-IPv4-IPv4-node]}
+  - {name: 🎓 学术网站, type: select, proxies: [➡️ 直连, VPS-IPv4-IPv4-node]}
+  - {name: 🏠 国内, type: select, proxies: [➡️ 直连, VPS-IPv4-IPv4-node]}
+  - {name: 🌐 国外, type: select, proxies: [VPS-IPv4-IPv4-node]}
+  - {name: 🛡️ 广告, type: select, proxies: [⛔ 拒绝, VPS-IPv4-IPv4-node]}
+  - {name: 🐟 漏网之鱼, type: select, proxies: [VPS-IPv4-IPv4-node]}
   - {name: ➡️ 直连, type: select, proxies: [DIRECT]}
   - {name: ⛔ 拒绝, type: select, proxies: [REJECT]}
 
