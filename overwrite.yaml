@@ -4,8 +4,8 @@
 
 # 全局配置 
 mixed-port: 7890
-allow-lan: true
-bind-address: "*"
+allow-lan: false
+bind-address: "127.0.0.1"
 ipv6: true
 unified-delay: true
 tcp-concurrent: true
@@ -16,10 +16,8 @@ profile:
   store-selected: true
   store-fake-ip: true
 
-external-controller: 0.0.0.0:9090
-secret: ""
-external-ui: ui
-external-ui-url: "https://gh-proxy.com/https://github.com/Zephyruso/zashboard/archive/refs/heads/gh-pages.zip"
+# 默认关闭 TCP 控制接口，由客户端管理本机控制通道。
+external-controller: ""
 
 # 嗅探
 sniffer:
