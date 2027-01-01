@@ -84,9 +84,18 @@ dns:
 
 proxy-groups:
   - {name: 🇺🇸 我的VPS, type: select, proxies: [♻️ 自动故障切换, 🚀 VLESS-Reality, ⚡ Hysteria2]}
-  - {name: ♻️ 自动故障切换, type: fallback, proxies: [VPS-IPv4-IPv4-node, VPS-HY2], url: 'https://www.gstatic.com/generate_204', interval: 30, timeout: 5000, lazy: false, hidden: true}
-  - {name: 🚀 VLESS-Reality, type: select, proxies: [VPS-IPv4-IPv4-node], hidden: true}
-  - {name: ⚡ Hysteria2, type: select, proxies: [VPS-HY2], hidden: true}
+  # 按订阅中的实际节点匹配，个人版和 fas 均可用。自动组固定 VLESS 优先，HY2 备用。
+  # 缺少某个协议时，手动选中该协议会拒绝连接，避免意外直连。
+  - name: ♻️ 自动故障切换
+    type: fallback
+    proxies: [🚀 VLESS-Reality, ⚡ Hysteria2]
+    url: 'https://www.gstatic.com/generate_204'
+    interval: 30
+    timeout: 5000
+    lazy: false
+    hidden: true
+  - {name: 🚀 VLESS-Reality, type: select, include-all: true, filter: '(?i)^VPS-IPv4-(IPv4-node|fas)$', empty-fallback: REJECT, hidden: true}
+  - {name: ⚡ Hysteria2, type: select, include-all: true, filter: '(?i)^VPS-HY2$', empty-fallback: REJECT, hidden: true}
   - {name: 🐙 GitHub, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝, 🇺🇸 我的VPS]}
   - {name: 🛠️ Fusion 360, type: select, proxies: [🇭🇰 香港自动, 🇯🇵 日本自动, 🇸🇬 新加坡自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝, 🇺🇸 我的VPS]}
   - {name: 🤖 AI, type: select, proxies: [🇺🇸 我的VPS, 🇸🇬 新加坡自动, 🇭🇰 香港自动, 🇯🇵 日本自动, 🇺🇸 美国自动, 🖱️ 手动选择, ➡️ 直连, ⛔ 拒绝]}
